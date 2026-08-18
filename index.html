@@ -18,6 +18,24 @@
 </head>
 <body>
 
+<script>
+(function(){
+  var e = "Y2hyaXNAb25lYmEuY29tLmF1";
+  var tries = 0;
+  function fill(){
+    tries++;
+    var a = atob(e), n = document.querySelectorAll('[data-m]'), i;
+    for (i = 0; i < n.length; i++) {
+      n[i].setAttribute('href', 'mai' + 'lto:' + a);
+      if (n[i].getAttribute('data-m') === 'show') n[i].textContent = a;
+      n[i].removeAttribute('data-m');
+    }
+    if (!n.length && tries < 60) setTimeout(fill, 100);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill);
+  else fill();
+})();
+</script>
 <style>
   body{margin:0}
   @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -52,7 +70,7 @@
         <a href="#services" style="text-decoration:none;color:oklch(0.4 0.01 250);font-size:15px">Services</a>
         <a href="#clients" style="text-decoration:none;color:oklch(0.4 0.01 250);font-size:15px">Clients</a>
         <a href="#about" style="text-decoration:none;color:oklch(0.4 0.01 250);font-size:15px">About</a>
-        <a href="mailto:chris@oneba.com.au" class="nav-cta" class="hv1" style="text-decoration:none;color:white;background:oklch(0.55 0.14 250);padding:9px 18px;border-radius:7px;font-size:14px;font-weight:600">Contact</a>
+        <a href="#contact" data-m="link" class="nav-cta" class="hv1" style="text-decoration:none;color:white;background:oklch(0.55 0.14 250);padding:9px 18px;border-radius:7px;font-size:14px;font-weight:600">Contact</a>
       </nav>
     </div>
   </header>
@@ -62,7 +80,7 @@
     <h1 class="hero-h1" style="font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-1.5px;margin:0;max-width:780px">Clarity for complex business and technology change.</h1>
     <p class="hero-p" style="font-size:19px;line-height:1.6;color:oklch(0.42 0.01 250);max-width:600px;margin:0">Independent business analysis, architecture and process improvement consulting for organisations across the private and public sector.</p>
     <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
-      <a href="mailto:chris@oneba.com.au" class="hv2" style="text-decoration:none;color:white;background:oklch(0.55 0.14 250);padding:14px 28px;border-radius:8px;font-size:16px;font-weight:600">Get in touch</a>
+      <a href="#contact" data-m="link" class="hv2" style="text-decoration:none;color:white;background:oklch(0.55 0.14 250);padding:14px 28px;border-radius:8px;font-size:16px;font-weight:600">Get in touch</a>
       <a href="#services" class="hv3" style="text-decoration:none;color:oklch(0.22 0.01 250);background:transparent;border:1px solid oklch(0.85 0.005 250);padding:14px 28px;border-radius:8px;font-size:16px;font-weight:600">View services</a>
     </div>
     <div class="stats-row" style="display:flex;gap:56px;margin-top:32px;padding-top:32px;border-top:1px solid oklch(0.92 0.004 250)">
@@ -174,7 +192,7 @@
     <div style="max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
       <h2 class="contact-h2" style="font-size:38px;font-weight:700;letter-spacing:-0.8px;margin:0;color:white">Let's talk about your next project.</h2>
       <p style="font-size:17px;line-height:1.6;color:oklch(0.75 0.01 250);margin:0">Get in touch for more information about One BA's business analysis, architecture and process improvement services.</p>
-      <a href="mailto:chris@oneba.com.au" class="hv5" style="text-decoration:none;color:oklch(0.16 0.01 250);background:white;padding:15px 32px;border-radius:8px;font-size:16px;font-weight:700;margin-top:8px">chris@oneba.com.au</a>
+      <a href="#contact" data-m="show" class="hv5" style="text-decoration:none;color:oklch(0.16 0.01 250);background:white;padding:15px 32px;border-radius:8px;font-size:16px;font-weight:700;margin-top:8px">Email One BA</a>
     </div>
   </section>
 
